@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 20th birthday Gabbb</title>
+
+<!-- LINK PREVIEW -->
+<meta property="og:title" content="For my Gab" />
+<meta property="og:description" content="I made something for you." />
+<meta property="og:image" content="https://i.imgur.com/nCw7RkP.png" />
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial;
+    background:#fff7f9;
+    display:flex;
+    justify-content:center;
+    padding:30px 10px;
+    overflow-y:auto;
+    height:100vh;
+  }
+
+  .card{
+    width:100%;
+    max-width:800px;
+    background:white;
+    padding:60px 30px;
+    border-radius:30px;
+    position:relative;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    text-align:center;
+    overflow:visible;
+  }
+
+  h1{
+    margin:0 0 20px 0;
+    font-size:40px;
+    font-weight:700;
+    background:linear-gradient(90deg,#ff7bbb,#ffb86c);
+    -webkit-background-clip:text;
+    color:transparent;
+  }
+
+  .cta{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 22px;
+    background:linear-gradient(90deg,#ffb3d1,#ffd39b);
+    border-radius:50px;
+    border:none;
+    color:#4b2a3b;
+    font-weight:600;
+    box-shadow:0 6px 20px rgba(255,150,170,0.25);
+    cursor:pointer;
+    font-size:16px;
+  }
+
+  #letter{
+    display:none;
+    margin-top:40px;
+    padding:25px;
+    background:#fff4f7;
+    border-radius:20px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.05);
+    text-align:left;
+    font-family: 'Special Elite', monospace;
+    font-size:16px;
+    line-height:1.6;
+    white-space:pre-line;
+    overflow:visible;
+  }
+
+  .miss{
+    margin-top:40px;
+    font-size:12px;
+    color:#7b6b74;
+  }
+
+  .flower{
+    position:absolute;
+    width:70px;
+    opacity:0.8;
+    filter:drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+    pointer-events:none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <h1>Happy 20<sup style="font-size:.45em">th</sup> birthday Gabbb</h1>
+
+  <button class="cta" id="openMessage">Click for Edzon’s birthday message</button>
+
+  <div id="letter"></div>
+
+  <div class="miss">i miss u</div>
+
+</div>
+
+<script>
+// TYPEWRITER WITH CALLBACK
+function typeWriter(text, element, speed=30, callback) {
+  let i = 0;
+  element.innerHTML = "";
+  let timer = setInterval(() => {
+    element.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(timer);
+      if (callback) callback();
+    }
+  }, speed);
+}
+
+// MESSAGE BUTTON
+document.getElementById("openMessage").addEventListener("click", function(e){
+  e.preventDefault();
+
+  const msg = `Hi Gab… the boy I used to call baby, and honestly, the only boy I ever wanted to call that. Happy 20th birthday po. As you leave your teenage years behind, I just want you to know how loved you are, and how I’m always wishing the very best for you.
+
+As you enter 20, I hope you find the things your heart quietly prays for — the things you truly love, the peace you deserve, the happiness you’ve always chased, and most of all… I hope you find yourself in the gentlest way possible.
+
+Gab, kahit matagal na tayong di nagkakusap, hindi nagbago yung damdamin ko. Ikaw na minsan nang naging liwanag ko sa dilim, at nagbigay-saya sa pusong matagal nang tahimik at puno ng panimdim. Maybe we weren’t given the longest time, but what I felt for you was enough to stay with me this long.
+
+I still remember the first day I saw you — you were on the stairs of Starbucks beside NU Laguna, looking at me. I didn’t know then that those eyes would become something I’d call home. I miss those eyes, Gab. I miss that smile. Or in short… I miss you. More than I can ever say out loud.
+
+I know we can’t meet right now, and maybe the timing isn’t on our side. But that’s why I’m writing this on your birthday — because even from far away, I want you to feel that someone out here is rooting for you, praying for you, and wishing you a life filled with love, gentleness, and warmth.
+
+If destiny allows it someday, good. If not, that’s okay too — I’ll always cherish the version of us that existed, no matter how short.
+
+Happy birthday, Gab. You deserve a world that’s kind to you.\n`;
+
+  const box = document.getElementById("letter");
+  box.style.display = "block";
+
+  typeWriter(msg, box, 30, () => {
+
+    // HEART BUTTON APPEARS AFTER MESSAGE
+    const btn = document.createElement("a"); // ✅ Use <a> for reliable opening
+    btn.innerHTML = "❤️ open";
+    btn.href = "https://www.tiktok.com/@qvellslyrics/video/7516154116171779384?_r=1&_t=ZS-920pcWCZEbh"; // ✅ Full TikTok link
+    btn.target = "_blank"; // opens in new tab
+    btn.style.display = "inline-block";
+    btn.style.marginTop = "25px";
+    btn.style.padding = "12px 20px";
+    btn.style.border = "none";
+    btn.style.borderRadius = "10px";
+    btn.style.background = "#ffb3d1";
+    btn.style.color = "#4b2a3b";
+    btn.style.fontWeight = "600";
+    btn.style.cursor = "pointer";
+    btn.style.fontSize = "16px";
+    btn.style.textDecoration = "none"; // removes underline
+
+    box.appendChild(btn);
+  });
+});
+
+// FLOWERS
+function createSideFlowers(num, side){
+  const card = document.getElementById("card");
+  for(let i=0;i<num;i++){
+    const flower = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    flower.setAttribute("class","flower");
+    flower.setAttribute("viewBox","0 0 120 120");
+    flower.style.top = Math.random()*600 + "px";
+    flower.style.width = 40 + Math.random()*30 + "px";
+    if(side === "left"){
+      flower.style.left = -50 + Math.random()*30 + "px";
+    } else {
+      flower.style.right = -50 + Math.random()*30 + "px";
+    }
+
+    flower.innerHTML = `
+      <circle cx="60" cy="60" r="10" fill="#ffde88"/>
+      <ellipse cx="60" cy="20" rx="12" ry="28" fill="#ff7bbb"/>
+      <ellipse cx="96" cy="60" rx="12" ry="28" fill="#ffa9cd"/>
+      <ellipse cx="60" cy="102" rx="12" ry="28" fill="#ffc7e8"/>
+      <ellipse cx="24" cy="60" rx="12" ry="28" fill="#ff9fc0"/>
+    `;
+
+    card.appendChild(flower);
+    animateSideFlower(flower, side);
+  }
+}
+
+function animateSideFlower(flower, side){
+  let top = parseFloat(flower.style.top);
+  const speed = 0.3 + Math.random()*0.7;
+  function fall(){
+    top += speed;
+    if(top > window.innerHeight) top = -50;
+    flower.style.top = top + "px";
+    flower.style.transform = `rotate(${Math.sin(top/50)*10}deg)`;
+    requestAnimationFrame(fall);
+  }
+  fall();
+}
+
+window.onload = () => {
+  createSideFlowers(8,"left");
+  createSideFlowers(8,"right");
+}
+</script>
+
+</body>
+</html>
